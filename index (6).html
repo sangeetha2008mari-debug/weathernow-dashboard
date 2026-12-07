@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WeatherNow: live city weather with saved favourite cities">
+  <title>WeatherNow | City Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WeatherNow home">
+        <span class="brand-icon" aria-hidden="true">☀️</span>
+        <span>Weather<span class="brand-accent">Now</span></span>
+      </a>
+      <span class="demo-label">WEEK 4 · SAVED CITIES</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR DAILY WEATHER</p>
+      <h1>Know before you go.</h1>
+      <p class="intro-copy">Search any city, save your favourites, and switch temperature units.</p>
+    </section>
+
+    <section class="search-section" aria-label="Search for a city">
+      <form class="search-form" id="city-form">
+        <label for="city-input">Search city</label>
+        <div class="search-controls">
+          <input id="city-input" name="city" type="text" placeholder="Enter a city name" value="Chennai" autocomplete="off">
+          <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+          <button id="location-button" class="secondary-button" type="button">Use my location</button>
+        </div>
+        <p class="status-message" id="search-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="saved-section" aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved cities</h2>
+      <p id="saved-empty" class="saved-empty">No saved cities yet. Search a city and press Save city.</p>
+      <ul id="saved-list" class="saved-list"></ul>
+    </section>
+
+    <section class="current-weather" aria-labelledby="current-heading">
+      <div class="current-top">
+        <div class="current-main">
+          <p class="eyebrow">CURRENT WEATHER · LIVE</p>
+          <div class="city-row">
+            <h2 id="current-heading">Chennai, India</h2>
+            <button id="save-button" class="save-button" type="button">☆ Save city</button>
+          </div>
+          <p class="condition" id="condition">Loading...</p>
+        </div>
+        <div class="weather-symbol" id="current-icon" aria-hidden="true">⏳</div>
+      </div>
+      <div class="temperature-row">
+        <p class="temperature"><span id="temperature">--</span><span class="degree" id="current-unit">°C</span></p>
+        <p class="feels-like">Feels like <strong id="feels-like">--</strong></p>
+      </div>
+      <div class="weather-details">
+        <div class="detail"><span class="detail-icon" aria-hidden="true">💨</span><div><span class="detail-label">Wind speed</span><strong id="wind">--</strong></div></div>
+        <div class="detail"><span class="detail-icon" aria-hidden="true">💧</span><div><span class="detail-label">Humidity</span><strong id="humidity">--</strong></div></div>
+        <div class="detail"><span class="detail-icon" aria-hidden="true">🌡️</span><div><span class="detail-label">Temperature unit</span><strong id="unit-label">Celsius</strong></div></div>
+      </div>
+    </section>
+
+    <section class="forecast-section" aria-labelledby="forecast-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PLAN YOUR WEEK</p>
+          <h2 id="forecast-heading">7-day forecast</h2>
+        </div>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-button active" id="celsius-button" aria-pressed="true">°C</button>
+          <button type="button" class="unit-button" id="fahrenheit-button" aria-pressed="false">°F</button>
+        </div>
+      </div>
+      <div class="forecast-row" id="forecast-list" aria-live="polite"></div>
+      <p class="sample-note">Live weather data from Open-Meteo.</p>
+    </section>
+
+    <section class="hourly-section" id="hourly-section" aria-labelledby="hourly-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TODAY · EVERY 3 HOURS</p>
+          <h2 id="hourly-heading">Hourly temperature</h2>
+        </div>
+      </div>
+      <ul class="hourly-chart" id="hourly-chart"></ul>
+    </section>
+
+    <footer class="footer">
+      <span>WeatherNow</span>
+      <span>Built with HTML, CSS &amp; JavaScript</span>
+    </footer>
+  </main>
+</body>
+</html>
